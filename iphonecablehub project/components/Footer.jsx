@@ -1,0 +1,121 @@
+import Link from "next/link";
+import Logo from "@/components/Logo";
+import { AMAZON_ASSOCIATE_STATEMENT, siteConfig } from "@/lib/site";
+import { blogCategories, blogCategoryHref, categoryHref, productCategories } from "@/data/categories";
+import { companyLinks } from "@/data/navigation";
+
+function FooterColumn({ title, children }) {
+  return (
+    <div>
+      <h2 className="text-sm font-semibold text-ink">{title}</h2>
+      <ul className="mt-4 space-y-3 text-sm text-graphite">{children}</ul>
+    </div>
+  );
+}
+
+const linkClass = "transition-colors hover:text-ink";
+
+export default function Footer() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="mt-24 border-t border-line bg-mist">
+      <div className="container-page py-14">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
+          <div>
+            <Link href="/" aria-label="iPhoneCableHub home">
+              <Logo />
+            </Link>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-graphite">
+              A premium destination for iPhone cables, chargers, charging accessories, MagSafe products and
+              helpful iPhone technology guides.
+            </p>
+            <p className="mt-4 text-sm text-graphite">
+              <a href={`mailto:${siteConfig.email}`} className={linkClass}>
+                {siteConfig.email}
+              </a>
+            </p>
+            {siteConfig.social.length > 0 && (
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Social profiles">
+                {siteConfig.social.map((s) => (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-white"
+                    >
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div className="grid gap-10 sm:grid-cols-3">
+            <FooterColumn title="Accessories">
+              {productCategories.map((c) => (
+                <li key={c.slug}>
+                  <Link href={categoryHref(c.slug)} className={linkClass}>
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/best-iphone-accessories" className={linkClass}>
+                  Best iPhone Accessories
+                </Link>
+              </li>
+            </FooterColumn>
+
+            <FooterColumn title="Guides">
+              <li>
+                <Link href="/blog" className={linkClass}>
+                  All guides
+                </Link>
+              </li>
+              {blogCategories.map((c) => (
+                <li key={c.slug}>
+                  <Link href={blogCategoryHref(c.slug)} className={linkClass}>
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
+            </FooterColumn>
+
+            <FooterColumn title="Company">
+              {companyLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={linkClass}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </FooterColumn>
+          </div>
+        </div>
+
+        <div className="mt-12 space-y-3 border-t border-line pt-8 text-xs leading-relaxed text-graphite">
+          <p>
+            <strong className="font-semibold text-ink">{AMAZON_ASSOCIATE_STATEMENT}</strong> When you click
+            an Amazon link on this site and make a purchase, we may earn a commission at no extra cost to you.
+            See our{" "}
+            <Link href="/affiliate-disclosure" className="underline underline-offset-2 hover:text-ink">
+              affiliate disclosure
+            </Link>
+            .
+          </p>
+          <p>
+            {siteConfig.name} is an independent website and is not affiliated with, or endorsed by, Apple Inc.
+            or Amazon. Apple, iPhone and MagSafe are trademarks of Apple Inc. Amazon and the Amazon logo are
+            trademarks of Amazon.com, Inc. or its affiliates.
+          </p>
+          <p>
+            © {year} {siteConfig.name}. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
