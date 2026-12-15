@@ -1,7 +1,7 @@
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "About iPhoneCableHub",
+  title: "About | Honest iPhone Accessory Advice",
   description: "Who runs iPhoneCableHub, why it exists and how we choose the accessories we recommend.",
   path: "/about",
 });
