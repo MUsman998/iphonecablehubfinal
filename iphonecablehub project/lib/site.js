@@ -5,7 +5,7 @@
 export const siteConfig = {
   name: "iPhoneCableHub",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://iphonecablehub.com").replace(/\/$/, ""),
-  tagline: "iPhone Cables, Chargers & Accessory Guides",
+  tagline: "The right cable for your iPhone",
   description:
     "Expert guides, honest comparisons, and carefully selected accessories to help you get more from your iPhone.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@iphonecablehub.com",

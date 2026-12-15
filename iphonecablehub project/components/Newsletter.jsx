@@ -46,10 +46,10 @@ export default function Newsletter({ source = "website", className = "" }) {
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">Newsletter</p>
         <h2 id={`${id}-title`} className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-          New guides, straight to your inbox.
+          Get one useful iPhone charging tip a week.
         </h2>
         <p className="mt-4 text-base leading-relaxed text-white/70">
-          Occasional emails with new buying guides and iPhone tips. No spam, unsubscribe anytime.
+          No spam. Unsubscribe anytime.
         </p>
 
         {status === "success" ? (

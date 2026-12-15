@@ -12,7 +12,7 @@ module.exports = {
         graphite: "#6e6e73",
         mist: "#f5f5f7",
         line: "#d2d2d7",
-        accent: "#0071e3",
+        accent: "#0A84FF",
       },
       fontFamily: {
         sans: [

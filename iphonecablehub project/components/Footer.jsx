@@ -27,8 +27,8 @@ export default function Footer() {
               <Logo />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-graphite">
-              A premium destination for iPhone cables, chargers, charging accessories, MagSafe products and
-              helpful iPhone technology guides.
+              Simple, honest advice on iPhone cables, chargers and MagSafe accessories. Independent, and not
+              affiliated with Apple or Amazon.
             </p>
             <p className="mt-4 text-sm text-graphite">
               <a href={`mailto:${siteConfig.email}`} className={linkClass}>
@@ -92,6 +92,11 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/how-we-choose" className={linkClass}>
+                  How We Choose
+                </Link>
+              </li>
             </FooterColumn>
           </div>
         </div>
