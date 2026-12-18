@@ -70,6 +70,53 @@
   }
 }
 
+.markdown-body {
+  @apply text-base leading-7 text-graphite;
+}
+.markdown-body > * + * {
+  @apply mt-5;
+}
+.markdown-body h2 {
+  @apply mt-10 text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-[1.75rem];
+}
+.markdown-body h3 {
+  @apply mt-7 text-xl font-semibold leading-tight text-ink;
+}
+.markdown-body h4 {
+  @apply mt-6 text-lg font-semibold text-ink;
+}
+.markdown-body strong {
+  @apply font-semibold text-ink;
+}
+.markdown-body ul {
+  @apply list-disc space-y-2 pl-6;
+}
+.markdown-body ol {
+  @apply list-decimal space-y-2 pl-6;
+}
+.markdown-body li > p {
+  @apply inline;
+}
+.markdown-link {
+  @apply font-medium text-accent underline underline-offset-4 decoration-accent/30 hover:decoration-accent;
+}
+.markdown-table-wrap {
+  @apply max-w-full overflow-x-auto rounded-2xl border border-line/70;
+}
+.markdown-table-wrap table {
+  @apply w-full min-w-[560px] border-collapse text-left text-sm;
+}
+.markdown-table-wrap th,
+.markdown-table-wrap td {
+  @apply border-b border-line/70 px-4 py-3 align-top;
+}
+.markdown-table-wrap th {
+  @apply bg-mist font-semibold text-ink;
+}
+.markdown-table-wrap tr:last-child td {
+  @apply border-b-0;
+}
+
 @keyframes dropdown-in {
   from {
     opacity: 0;

@@ -10,7 +10,9 @@ import { formatDate } from "@/lib/format";
  */
 export default function BlogCard({ post }) {
   const category = getBlogCategory(post.category);
+  const categoryName = post.categoryName || category?.name || "Guide";
   const href = `/blog/${post.slug}`;
+  const date = post.updatedDate || post.date;
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line/70 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift">
@@ -25,14 +27,14 @@ export default function BlogCard({ post }) {
           />
         ) : (
           <span className="flex h-full items-end p-5">
-            <span className="eyebrow">{category?.name || "Guide"}</span>
+            <span className="eyebrow">{categoryName}</span>
           </span>
         )}
       </Link>
 
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap items-center gap-2">
-          {category && <span className="eyebrow">{category.name}</span>}
+          <span className="eyebrow">{categoryName}</span>
           {post.draft && (
             <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
               Editorial draft
@@ -46,7 +48,7 @@ export default function BlogCard({ post }) {
         </h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-graphite">{post.excerpt}</p>
         <p className="mt-5 flex items-center gap-3 text-xs text-graphite">
-          <time dateTime={post.date}>{formatDate(post.date)}</time>
+          {date && <time dateTime={date}>Updated {formatDate(date)}</time>}
           {post.readingTime && (
             <span className="flex items-center gap-1">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
