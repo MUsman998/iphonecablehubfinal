@@ -1,8 +1,21 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import { AMAZON_ASSOCIATE_STATEMENT, siteConfig } from "@/lib/site";
-import { blogCategories, blogCategoryHref, categoryHref, productCategories } from "@/data/categories";
-import { companyLinks } from "@/data/navigation";
+import { productCategories } from "@/data/categories";
+
+const guideLinks = [
+  { label: "All guides", href: "/blog" },
+  { label: "USB-C or Lightning?", href: "/blog/usb-c-or-lightning" },
+  { label: "iPhone fast charging", href: "/blog/iphone-fast-charging-wattage" },
+  { label: "MagSafe vs Qi2", href: "/blog/magsafe-vs-qi2" },
+  { label: "Fix slow charging", href: "/blog/fix-slow-iphone-charging" },
+];
+
+function categoryLink(slug) {
+  if (slug === "iphone-cables") return "/iphone-cables";
+  if (slug === "magsafe-accessories") return "/magsafe-accessories";
+  return `/shop?category=${slug}`;
+}
 
 function FooterColumn({ title, children }) {
   return (
@@ -54,49 +67,43 @@ export default function Footer() {
           </div>
 
           <div className="grid gap-10 sm:grid-cols-3">
-            <FooterColumn title="Accessories">
+            <FooterColumn title="Shop accessories">
               {productCategories.map((c) => (
                 <li key={c.slug}>
-                  <Link href={categoryHref(c.slug)} className={linkClass}>
+                  <Link href={categoryLink(c.slug)} className={linkClass}>
                     {c.name}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/best-iphone-accessories" className={linkClass}>
-                  Best iPhone Accessories
+                <Link href="/accessories" className={linkClass}>
+                  All accessories
                 </Link>
               </li>
             </FooterColumn>
 
             <FooterColumn title="Guides">
-              <li>
-                <Link href="/blog" className={linkClass}>
-                  All guides
-                </Link>
-              </li>
-              {blogCategories.map((c) => (
-                <li key={c.slug}>
-                  <Link href={blogCategoryHref(c.slug)} className={linkClass}>
-                    {c.name}
+              {guideLinks.map((guide) => (
+                <li key={guide.href}>
+                  <Link href={guide.href} className={linkClass}>
+                    {guide.label}
                   </Link>
                 </li>
               ))}
             </FooterColumn>
 
             <FooterColumn title="Company">
-              {companyLinks.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className={linkClass}>
-                    {l.label}
+              {[
+                { label: "About us", href: "/about" },
+                { label: "How we choose", href: "/how-we-choose" },
+                { label: "Contact us", href: "/contact" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={linkClass}>
+                    {item.label}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/how-we-choose" className={linkClass}>
-                  How We Choose
-                </Link>
-              </li>
             </FooterColumn>
           </div>
         </div>

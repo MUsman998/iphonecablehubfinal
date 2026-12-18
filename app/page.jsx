@@ -1,11 +1,18 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import BestCables from "@/components/BestCables";
 import Hero from "@/components/Hero";
+import {
+  ChargingTechnology,
+  EditorialPromos,
+  LatestGuides,
+  ShopByCategory,
+  WhyChooseUs,
+} from "@/components/HomeSections";
 import Newsletter from "@/components/Newsletter";
 import ProductGrid from "@/components/ProductGrid";
 import { getFeaturedProducts } from "@/lib/products";
 import { buildMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
 
 export const metadata = buildMetadata({
   title: "iPhone Cables, Chargers & MagSafe Guides",
@@ -21,103 +28,49 @@ export default function HomePage() {
     <>
       <Hero />
 
-      <section className="border-y border-line/70 bg-mist">
-        <div className="container-page grid gap-px bg-line/70 md:grid-cols-3">
+      <section className="border-b border-line/60 bg-white">
+        <div className="container-page grid gap-5 py-5 sm:grid-cols-3 sm:gap-8 sm:py-6">
           {[
-            ["Fits your exact iPhone.", "Every pick says which models it works with, from iPhone 12 to iPhone 17."],
-            ["One clear recommendation.", "We say who a product is for and who should skip it."],
-            ["Honest about the money.", "We earn a small commission from Amazon links at no extra cost to you, and we never rank by commission."],
+            ["Model-specific picks", "For iPhone 12 through 17"],
+            ["Clear, independent advice", "Know what fits before you buy"],
+            ["Affiliate links, disclosed", "No extra cost to you"],
           ].map(([title, text]) => (
-            <article key={title} className="bg-mist px-0 py-8 md:px-8 md:first:pl-0 md:last:pr-0">
-              <h2 className="text-base font-semibold text-ink">{title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-graphite">{text}</p>
-            </article>
+            <div key={title} className="flex items-center gap-3 sm:justify-center">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mist text-ink">
+                <span className="text-sm font-semibold" aria-hidden="true">✓</span>
+              </span>
+              <p className="text-xs leading-5 text-graphite sm:text-sm">
+                <span className="block font-semibold text-ink">{title}</span>
+                {text}
+              </p>
+            </div>
           ))}
         </div>
       </section>
 
-      <section className="container-page py-16 sm:py-20">
-        <div className="max-w-2xl">
-          <p className="eyebrow">Choose by iPhone model</p>
-          <h2 className="section-title mt-2">Which iPhone do you have?</h2>
-        </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {[
-            {
-              title: "iPhone 15 to 17 (USB-C)",
-              text: "You need a USB-C to USB-C cable and a 30W or higher charger.",
-              href: "/iphone-cables",
-              label: "See USB-C picks",
-              icon: "USB-C",
-            },
-            {
-              title: "iPhone 12 to 14 (Lightning)",
-              text: "You need a USB-C to Lightning cable and a 20W or higher charger.",
-              href: "/iphone-cables",
-              label: "See Lightning picks",
-              icon: "Lightning",
-            },
-            {
-              title: "Want wireless?",
-              text: "MagSafe and Qi2 chargers snap on magnetically.",
-              href: "/magsafe-accessories",
-              label: "See MagSafe picks",
-              icon: "MagSafe",
-            },
-          ].map((card) => (
-            <article key={card.title} className="flex min-h-64 flex-col rounded-3xl border border-line/70 bg-white p-7 shadow-soft">
-              <span className="inline-flex w-fit rounded-full bg-mist px-3 py-1.5 text-xs font-semibold text-ink">
-                {card.icon}
-              </span>
-              <h3 className="mt-5 text-xl font-semibold tracking-tight text-ink">{card.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-graphite">{card.text}</p>
-              <Link href={card.href} className="mt-6 inline-flex text-sm font-semibold text-accent hover:underline">
-                {card.label} →
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
+      <ShopByCategory />
 
       <BestCables />
 
-      <section id="featured" className="container-page py-16">
-        <div className="mb-10 flex items-end justify-between gap-6">
+      <section id="featured" className="bg-mist py-20 sm:py-24">
+        <div className="container-page">
+          <div className="section-heading">
           <div>
-            <p className="eyebrow">Researched picks</p>
-            <h2 className="section-title mt-2">More top picks right now</h2>
+            <p className="eyebrow">Researched picks for your everyday</p>
+            <h2 className="section-title mt-3">Our top picks right now</h2>
           </div>
-          <Link href="/shop" className="hidden text-sm font-medium text-accent hover:underline sm:block">
-            View all →
+          <Link href="/shop" className="text-link hidden sm:inline-flex">
+            View all picks <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
         <ProductGrid products={featured} />
+        </div>
       </section>
 
-      <section className="container-page py-16">
-        <div className="mb-8 flex items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow">Plain-English guides</p>
-            <h2 className="section-title mt-2">Start here</h2>
-          </div>
-          <Link href="/blog" className="hidden text-sm font-medium text-accent hover:underline sm:block">
-            Browse all guides →
-          </Link>
-        </div>
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["USB-C or Lightning?", "Match the cable connector to your iPhone model.", "/blog/usb-c-or-lightning"],
-            ["How fast can iPhone charge?", "Understand 20W, 30W and 40W charging.", "/blog/iphone-fast-charging-wattage"],
-            ["MagSafe vs Qi2", "Compare magnetic and wireless charging speeds.", "/blog/magsafe-vs-qi2"],
-            ["Fix slow iPhone charging", "Check the cable, adapter and charging setup.", "/blog/fix-slow-iphone-charging"],
-          ].map(([title, text, href]) => (
-            <Link key={title} href={href} className="group rounded-3xl border border-line/70 p-6 transition-colors hover:bg-mist">
-              <h3 className="text-lg font-semibold text-ink group-hover:underline">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-graphite">{text}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <ChargingTechnology />
+      <EditorialPromos />
+      <WhyChooseUs />
+      <LatestGuides />
 
       <section className="container-page py-8">
         <Newsletter source="homepage" />

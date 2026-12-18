@@ -2,24 +2,12 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Check, ChevronLeft, ChevronRight } from "lucide-react";
-
-const slides = [
-  { src: "/images/cable-slide-1.jpg", alt: "QZIIW USB-C cable product photo, slide 1" },
-  { src: "/images/cable-slide-2.jpg", alt: "QZIIW USB-C cable product photo, slide 2" },
-  { src: "/images/cable-slide-3.jpg", alt: "QZIIW USB-C cable product photo, slide 3" },
-];
+import { ArrowRight, Check } from "lucide-react";
 
 const amazonUrl = "https://link.amazon/B0hAJp4MS";
 
 export default function BestCables() {
   const [compatibility, setCompatibility] = useState("usb-c");
-  const [slide, setSlide] = useState(0);
-  const [failedSlides, setFailedSlides] = useState([]);
-
-  function showSlide(nextSlide) {
-    setSlide((nextSlide + slides.length) % slides.length);
-  }
 
   return (
     <section id="best-cables" className="container-page py-16 sm:py-20" aria-labelledby="best-cables-title">
@@ -57,62 +45,16 @@ export default function BestCables() {
       {compatibility === "usb-c" ? (
         <article className="mx-auto mt-8 grid max-w-5xl overflow-hidden rounded-3xl border border-line/70 bg-white shadow-soft lg:grid-cols-[0.95fr_1.05fr]">
           <div className="p-5 sm:p-7">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-mist" aria-roledescription="carousel" aria-label="QZIIW cable product images">
-              <div
-                className="flex h-full w-[300%] transition-transform duration-500 ease-out motion-reduce:transition-none"
-                style={{ transform: `translateX(-${(slide * 100) / slides.length}%)` }}
-              >
-                {slides.map((item, index) => (
-                  <div key={item.src} className="relative flex h-full w-1/3 flex-none items-center justify-center">
-                    {!failedSlides.includes(index) ? (
-                      <Image
-                        src={item.src}
-                        alt={item.alt}
-                        fill
-                        sizes="(min-width: 1024px) 480px, 100vw"
-                        className="object-contain p-4"
-                        unoptimized
-                        onError={() => setFailedSlides((current) => [...current, index])}
-                      />
-                    ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-5 text-center text-graphite">
-                        <span className="text-sm font-semibold text-ink">Product image placeholder</span>
-                        <span className="text-xs">Add your image at public{item.src}</span>
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={() => showSlide(slide - 1)}
-                aria-label="Previous product image"
-                className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-ink shadow-soft hover:bg-white"
-              >
-                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => showSlide(slide + 1)}
-                aria-label="Next product image"
-                className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-ink shadow-soft hover:bg-white"
-              >
-                <ChevronRight className="h-5 w-5" aria-hidden="true" />
-              </button>
-              <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2 rounded-full bg-white/90 px-3 py-2" aria-label={`Image ${slide + 1} of ${slides.length}`}>
-                {slides.map((item, index) => (
-                  <button
-                    key={item.src}
-                    type="button"
-                    onClick={() => showSlide(index)}
-                    aria-label={`Show product image ${index + 1}`}
-                    aria-current={slide === index ? "true" : undefined}
-                    className={`h-2.5 w-2.5 rounded-full transition-colors ${slide === index ? "bg-accent" : "bg-graphite/40 hover:bg-graphite/70"}`}
-                  />
-                ))}
-              </div>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-mist">
+              <Image
+                src="/images/featured-accessories.webp"
+                alt="Charging cables, wall adapters and a wireless charger arranged on a dark desk"
+                fill
+                sizes="(min-width: 1024px) 480px, 100vw"
+                className="object-cover"
+              />
             </div>
-            <p className="mt-3 text-center text-xs text-graphite">Image {slide + 1} of {slides.length}</p>
+            <p className="mt-3 text-center text-xs text-graphite">A considered charging setup starts with the right connector.</p>
           </div>
 
           <div className="flex flex-col p-6 pt-2 sm:p-8 lg:pl-3">
@@ -173,10 +115,3 @@ export default function BestCables() {
     </section>
   );
 }
-
-/*
-Duplicate card template for the next pick (iPhone 12 to 14 Series / Lightning):
-Copy the product article above and replace its title, compatibility tag, slider images,
-description, highlights, and Amazon link. Keep the CTA attributes:
-target="_blank" rel="nofollow sponsored noopener".
-*/

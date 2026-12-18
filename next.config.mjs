@@ -8,7 +8,10 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
     // Only add hosts you are permitted to hot-link from (e.g. images returned by
     // the Amazon Product Advertising API). Never scrape product images.
-    remotePatterns: [{ protocol: "https", hostname: "m.media-amazon.com" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "m.media-amazon.com" },
+      { protocol: "https", hostname: "images.unsplash.com" },
+    ],
   },
   async redirects() {
     return redirectRules;

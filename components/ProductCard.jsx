@@ -18,13 +18,15 @@ export default function ProductCard({ product }) {
         aria-hidden="true"
         className="relative block aspect-[4/3] overflow-hidden bg-mist"
       >
-        {product.image?.src ? (
+        {product.image?.src || category?.image?.src ? (
           <Image
-            src={product.image.src}
-            alt={product.image.alt || product.name}
+            src={product.image?.src || category.image.src}
+            alt={product.image?.alt || (category?.image ? `${category.image.alt} (illustrative)` : product.name)}
             fill
             sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-            className="object-contain p-6 transition-transform duration-500 group-hover:scale-[1.03]"
+            className={`transition-transform duration-500 group-hover:scale-[1.03] ${
+              product.image?.src ? "object-contain p-6" : "object-cover"
+            }`}
           />
         ) : (
           <span className="flex h-full w-full items-center justify-center text-graphite/60">
