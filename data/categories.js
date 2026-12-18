@@ -9,8 +9,8 @@ export const productCategories = [
     shortName: "Charging Cables",
     icon: "cable",
     image: {
-      src: "/images/featured-accessories.webp",
-      alt: "USB-C cables arranged with charging accessories",
+      src: "/images/category-iphone-cables.webp",
+      alt: "Braided iPhone charging cables in different colors",
     },
     description:
       "USB-C and Lightning charging cables for iPhone, and what to look for in length, charging speed and durability.",
@@ -21,8 +21,8 @@ export const productCategories = [
     shortName: "Wall Chargers",
     icon: "plug",
     image: {
-      src: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=960&q=80",
-      alt: "A smartphone in a clean studio setting",
+      src: "/images/category-iphone-chargers.webp",
+      alt: "Wall charger and USB-C cable charging an iPhone",
     },
     description:
       "Wall chargers and power adapters for iPhone, with a focus on USB Power Delivery and everyday practicality.",
@@ -33,8 +33,8 @@ export const productCategories = [
     shortName: "MagSafe Accessories",
     icon: "magnet",
     image: {
-      src: "https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=960&q=80",
-      alt: "A modern smartphone shown from the back",
+      src: "/images/category-magsafe.webp",
+      alt: "MagSafe stand and magnetic charging accessories",
     },
     description:
       "Magnetic chargers, cases and mounts designed to snap onto iPhone models that support MagSafe.",
@@ -45,8 +45,8 @@ export const productCategories = [
     shortName: "Power Banks",
     icon: "battery",
     image: {
-      src: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=960&q=80",
-      alt: "A smartphone shown in a product photograph",
+      src: "/images/category-power-banks.webp",
+      alt: "Portable power banks charging an iPhone",
     },
     description:
       "Portable batteries for topping up your iPhone away from a wall outlet, and how to judge capacity and output.",
@@ -57,8 +57,8 @@ export const productCategories = [
     shortName: "Wireless Charging",
     icon: "zap",
     image: {
-      src: "/images/featured-accessories.webp",
-      alt: "USB-C cables, wall adapters and a wireless charger",
+      src: "/images/category-wireless-charging.webp",
+      alt: "Wireless charging stand with iPhone and earbuds",
     },
     description:
       "Qi wireless charging pads and stands for a cable-free way to charge compatible iPhones.",

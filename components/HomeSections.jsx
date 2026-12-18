@@ -67,15 +67,15 @@ export function ShopByCategory() {
           All accessories <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
-      <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+      <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
         {productCategories.map((category, index) => {
           const href = categoryRoutes[category.slug] || `/shop?category=${category.slug}`;
           return (
             <Link
               key={category.slug}
               href={href}
-              className={`category-tile group relative isolate min-h-[270px] overflow-hidden rounded-3xl bg-ink text-white sm:min-h-[320px] ${
-                index === 0 ? "sm:col-span-2 lg:col-span-2" : ""
+              className={`category-tile group relative isolate min-h-[230px] overflow-hidden rounded-2xl bg-ink text-white sm:min-h-[280px] lg:min-h-[300px] ${
+                index === productCategories.length - 1 ? "col-span-2 sm:col-span-1" : ""
               }`}
             >
               {category.image && (
