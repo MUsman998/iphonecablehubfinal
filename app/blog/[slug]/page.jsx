@@ -3,7 +3,7 @@ import { Clock } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import JsonLd from "@/components/JsonLd";
-import { readBlogPost, splitArticleSections } from "@/lib/blog";
+import { getAllBlogPosts, readBlogPost, splitArticleSections } from "@/lib/blog";
 import { formatDate } from "@/lib/format";
 import { articleSchema, buildMetadata } from "@/lib/seo";
 
@@ -28,7 +28,10 @@ export function generateMetadata({ params }) {
 }
 
 export function generateStaticParams() {
-  return ["usb-c-or-lightning", "iphone-fast-charging-wattage", "magsafe-vs-qi2", "fix-slow-iphone-charging"].map((slug) => ({ slug }));
+  return [
+    ...getAllBlogPosts().map(({ data }) => ({ slug: data.slug })),
+    { slug: "fix-slow-iphone-charging" },
+  ];
 }
 
 export default function GuidePage({ params }) {

@@ -10,53 +10,12 @@ import {
 } from "lucide-react";
 import BlogCard from "@/components/BlogCard";
 import { productCategories } from "@/data/categories";
+import { getAllBlogPosts } from "@/lib/blog";
 
 const categoryRoutes = {
   "iphone-cables": "/iphone-cables",
   "magsafe-accessories": "/magsafe-accessories",
 };
-
-const guidePosts = [
-  {
-    slug: "usb-c-or-lightning",
-    title: "Does Your iPhone Use USB-C or Lightning? (Full List)",
-    excerpt: "A quick way to identify your iPhone connector and choose a cable that fits.",
-    category: "usb-c-cables",
-    categoryName: "USB-C Cables",
-    updatedDate: "2026-12-18",
-    readingTime: 6,
-    image: {
-      src: "/images/category-iphone-cables.webp",
-      alt: "Braided iPhone charging cables in different colors",
-    },
-  },
-  {
-    slug: "iphone-fast-charging-wattage",
-    title: "What Wattage Charger Does Your iPhone Need?",
-    excerpt: "What charger wattage means, and how to choose an adapter without overbuying.",
-    category: "iphone-charging",
-    categoryName: "iPhone Charging",
-    updatedDate: "2026-12-18",
-    readingTime: 7,
-    image: {
-      src: "/images/category-iphone-chargers.webp",
-      alt: "Wall charger and USB-C cable charging an iPhone",
-    },
-  },
-  {
-    slug: "magsafe-vs-qi2",
-    title: "MagSafe vs Qi2: What's the Difference? (iPhone Guide)",
-    excerpt: "Understand magnetic alignment, charging speed and compatibility before you buy.",
-    category: "magsafe-accessories",
-    categoryName: "MagSafe Accessories",
-    updatedDate: "2026-12-18",
-    readingTime: 7,
-    image: {
-      src: "/images/category-magsafe.webp",
-      alt: "MagSafe stand and magnetic charging accessories",
-    },
-  },
-];
 
 export function ShopByCategory() {
   return (
@@ -254,6 +213,16 @@ export function WhyChooseUs() {
 }
 
 export function LatestGuides() {
+  const guidePosts = getAllBlogPosts().slice(0, 3).map(({ data }) => ({
+    slug: data.slug,
+    title: data.title,
+    excerpt: data.excerpt,
+    category: data.categorySlug,
+    categoryName: data.category,
+    updatedDate: data.updatedDateIso,
+    readingTime: data.readTime,
+  }));
+
   return (
     <section className="container-page py-20 sm:py-24" aria-labelledby="guides-title">
       <div className="section-heading">
